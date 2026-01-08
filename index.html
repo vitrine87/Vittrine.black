@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine Black | Curadoria Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+    <div id="dynamic-glow"></div>
+
+    <a href="https://chat.whatsapp.com/LNVQD41w6ax5h5ZxraXwCW" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span>Grupo VIP de Ofertas</span>
+    </a>
+
+    <div class="user-bar container">
+        <div id="auth-section">
+            <button onclick="window.openModal('loginModal')" class="auth-btn">
+                <i class="fas fa-user-shield"></i> Painel Admin
+            </button>
+        </div>
+        <div class="wishlist-trigger" onclick="window.showWishlist()" title="Ver Meus Favoritos">
+            <i class="fas fa-heart"></i>
+            <span id="wishlist-count">0</span>
+        </div>
+    </div>
+
+    <header class="container">
+        <div class="top-banner">
+            <a href="https://chat.whatsapp.com/LNVQD41w6ax5h5ZxraXwCW" target="_blank">
+                <i class="fas fa-bolt"></i> ACESSO EXCLUSIVO: <span>ENTRE NO GRUPO VIP</span>
+            </a>
+        </div>
+        
+        <div class="brand">
+            <h1>VITRINE <span id="brand-black" class="text-gold">BLACK</span></h1>
+            <p class="subtitle">Curadoria Premium de Ofertas Selecionadas</p>
+        </div>
+        
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="O que você deseja encontrar hoje?">
+        </div>
+
+        <div class="categories-bar" id="categoryBar"></div>
+    </header>
+
+    <main class="container">
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <button id="openAdmin" class="admin-trigger" style="display: none;" onclick="window.openModal('adminModal')">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="window.closeModal('loginModal')">&times;</span>
+            <h2>Acesso ao Painel</h2>
+            <p style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">Entre com seu nome. Senha apenas para administradores.</p>
+            <input type="text" id="user-name" placeholder="Seu Nome">
+            <input type="password" id="user-pass" placeholder="Senha (Vazio para visitante)">
+            <button onclick="window.handleLogin()" class="btn-save">Entrar no Sistema</button>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="window.closeModal('adminModal')">&times;</span>
+            <h2>Cadastrar Novo Produto</h2>
+            <form id="productForm">
+                <input type="text" id="p-nome" placeholder="Nome do Produto" required>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 5px;">
+                    <input type="text" id="p-preco-de" placeholder="Preço 'De' (ex: 199,90)">
+                    <input type="text" id="p-preco-por" placeholder="Preço 'Por' (ex: 149,90)" required>
+                </div>
+
+                <textarea id="p-desc" placeholder="Descrição Profissional"></textarea>
+                
+                <div class="upload-area">
+                    <input type="url" id="p-url" placeholder="Link da Imagem (URL)">
+                    <p style="margin: 5px 0; font-size: 0.8rem; opacity: 0.6;">OU</p>
+                    <label class="file-label">
+                        <input type="file" id="p-file" accept="image/*">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload de Arquivo
+                    </label>
+                    <div id="preview-container"></div>
+                </div>
+
+                <input type="url" id="p-link" placeholder="Link do Produto (Shopee/Amazon)" required>
+                
+                <div class="cat-row" style="display: flex; gap: 10px; align-items: center;">
+                    <select id="p-cat-select" style="flex: 1;"></select>
+                    <input type="text" id="new-cat-input" placeholder="Nova Categoria?" style="flex: 1;">
+                    <input type="color" id="new-cat-color" value="#D4AF37" title="Cor do Tema" style="width: 50px; height: 45px; padding: 5px; cursor: pointer; border-radius: 8px;">
+                </div>
+                
+                <button type="submit" class="btn-save">Publicar na Vitrine</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    
+</body>
+</html>
