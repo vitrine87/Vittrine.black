@@ -3,14 +3,23 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebas
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js";
 import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-storage.js";
 
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
-    apiKey: "SUA_API_KEY",
-    authDomain: "seu-projeto.firebaseapp.com",
-    projectId: "seu-projeto",
-    storageBucket: "seu-projeto.appspot.com",
-    messagingSenderId: "000000000000",
-    appId: "1:000000000000:web:000000"
+  apiKey: "AIzaSyAn5-9Y1xkJ_aaiCnq9T4cN5HompWWKAeQ",
+  authDomain: "vitrine-black-premium.firebaseapp.com",
+  projectId: "vitrine-black-premium",
+  storageBucket: "vitrine-black-premium.firebasestorage.app",
+  messagingSenderId: "115261820396",
+  appId: "1:115261820396:web:2d8a2115def817668f04c9"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
